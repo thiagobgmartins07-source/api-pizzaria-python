@@ -1,0 +1,17 @@
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Testes e cache
+.pytest_cache/
