@@ -30,7 +30,7 @@ async def cancelar_pedido(id_pedido: int, session: Session = Depends(pegar_sessa
     pedido.status = "CANCELADO"
     session.commit()
     return {
-        "mensagem": f"Pedido número:  {id_pedido} cancelado com sucesso",
+        "mensagem": f"Pedido número: {id_pedido} cancelado com sucesso",
         "pedido": pedido
     }
 
