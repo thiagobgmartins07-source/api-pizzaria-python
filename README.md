@@ -1,6 +1,8 @@
 # 🍕 API de Pizzaria
 
-API REST para gerenciamento de usuários e pedidos de uma pizzaria, desenvolvida em Python com FastAPI. O projeto está em desenvolvimento e faz parte do meu aprendizado em desenvolvimento backend.
+> 🚧 **STATUS: EM CONSTRUÇÃO** — Este projeto ainda não foi finalizado. Estou desenvolvendo e aprimorando as funcionalidades aos poucos, conforme avanço nos estudos de Python e desenvolvimento backend.
+
+API REST para gerenciamento de usuários e pedidos de uma pizzaria, desenvolvida em Python com FastAPI. Este é um projeto pessoal de aprendizado e prática.
 
 ## 🛠️ Tecnologias
 
@@ -14,7 +16,7 @@ API REST para gerenciamento de usuários e pedidos de uma pizzaria, desenvolvida
 - **Passlib / bcrypt** — hash e verificação de senhas
 - **Uvicorn** — servidor ASGI
 
-## ✨ Funcionalidades implementadas
+## ✨ Funcionalidades implementadas até o momento
 
 ### Autenticação e usuários
 - Cadastro de usuários.
@@ -29,7 +31,7 @@ API REST para gerenciamento de usuários e pedidos de uma pizzaria, desenvolvida
 - Estrutura de dados para pedidos e itens de pedido.
 - Estrutura inicial para cancelamento de pedidos.
 
-> O projeto ainda está em desenvolvimento. Nem todas as funcionalidades estão finalizadas ou prontas para uso em produção.
+**Atenção:** as funcionalidades listadas representam o estado atual do código. Algumas partes ainda precisam de ajustes, testes e conclusão. O projeto não está pronto para produção.
 
 ## 📁 Estrutura do projeto
 
