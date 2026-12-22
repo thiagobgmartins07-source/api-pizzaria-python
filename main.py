@@ -1,8 +1,11 @@
+
 from fastapi import FastAPI
 from passlib.context import CryptContext
 from fastapi.security import OAuth2PasswordBearer
 from dotenv import load_dotenv
 import os
+
+from models import Base, db
 
 load_dotenv()
 
@@ -21,11 +24,14 @@ from order_routes import order_router
 app.include_router(auth_router)
 app.include_router(order_router)
 
-# para rodar o nosso código, executar no terminal: uvicorn main:app --reload
+# Criar as tabelas do banco de dados
+Base.metadata.create_all(bind=db)
+
+# para rodar o nosso código, executar no terminal:
+# uvicorn main:app --reload
 
 # endpoint:
 # dominio.com/pedidos
-
 
 # Rest APIs
 # Get -> leitura/pegar

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from models import Usuario
 from dependencies import pegar_sessao, verificar_token,verificar_refresh_token
 from main import bcrypt_context, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES, SECRET_KEY
-from schemas import UsuarioSchema, LoginSchema
+from schemas import UsuarioSchema
 from sqlalchemy.orm import Session
 from jose import jwt, JWTError
 from datetime import datetime, timedelta, timezone
@@ -53,8 +53,8 @@ async def login(dados_formulario: OAuth2PasswordRequestForm = Depends(), session
     if not usuario:
         raise HTTPException(status_code=400, detail="Usuário não encontrado ou credenciais inválidas")
     else:
-        access_token = criar_token(usuario.id,"access")
-        refresh_token = criar_token(usuario.id,"refresh", duracao_token=timedelta(days=7))
+        access_token = criar_token(usuario.id,tipo="access")
+        refresh_token = criar_token(usuario.id,tipo="refresh", duracao_token=timedelta(days=7))
         return {
             "access_token": access_token,
             "refresh_token": refresh_token,
@@ -66,7 +66,7 @@ async def login(dados_formulario: OAuth2PasswordRequestForm = Depends(), session
 @auth_router.post("/refresh")
 async def use_refresh_token(usuario: Usuario = Depends(verificar_refresh_token)):
 
-    access_token = criar_token(usuario.id,"access")
+    access_token = criar_token(usuario.id,tipo="access")
 
     return {
         "access_token": access_token,
